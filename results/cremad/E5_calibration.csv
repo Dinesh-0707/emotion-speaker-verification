@@ -1,0 +1,7 @@
+,Cllr,minCllr,EER_%
+raw cosine (uncalibrated),,0.441,12.85
+calibrated: plain,0.444,0.442,12.85
+calibrated: oracle,0.432,0.431,12.59
+calibrated: pred:w2v2_iemocap_superb,0.442,0.441,12.81
+calibrated: pred:w2v2_ravdess_ft,0.442,0.44,12.81
+calibrated: acoustic,0.432,0.431,12.5

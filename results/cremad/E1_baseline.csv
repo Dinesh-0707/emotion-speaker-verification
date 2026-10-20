@@ -1,0 +1,5 @@
+,EER_%,minDCF_0.01,n_target,n_nontarget
+all pairs,12.98,0.852,300636.0,1000000.0
+same sentence,10.72,0.735,25880.0,97192.0
+different sentence,12.94,0.849,274756.0,902808.0
+same-gender non-targets only,15.95,0.903,300636.0,497169.0

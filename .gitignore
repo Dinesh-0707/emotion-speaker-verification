@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data and large intermediate outputs (regenerate with experiments/run_all.sh)
+experiments/outputs/
+data/
+*.npy
+*.npz
+*.wav
+*.zip
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+
+# OS
+.DS_Store

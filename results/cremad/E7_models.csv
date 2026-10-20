@@ -1,0 +1,4 @@
+model,all,same emotion,any mismatch,neutral vs low,neutral vs medium,neutral vs high,mismatch / same (x)
+ecapa,12.98,9.43,13.37,11.87,13.36,20.39,1.42
+wavlm,21.4,19.3,21.7,21.42,21.95,25.32,1.12
+xvector,24.66,19.94,25.19,23.75,25.5,30.9,1.26

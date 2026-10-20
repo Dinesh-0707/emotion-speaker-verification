@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Emotional Mismatch and Intensity Degrade Neural Speaker Verification: A Cross-Corpus Study with Implications for Forensic Voice Comparison"
+authors:
+  - family-names: Navaneethan
+    given-names: Dinesh
+date-released: 2026-10-20
+license: MIT
+keywords:
+  - speaker verification
+  - forensic voice comparison
+  - emotional speech
+  - speaker embeddings
+  - calibration
+preferred-citation:
+  type: article
+  title: "Emotional Mismatch and Intensity Degrade Neural Speaker Verification: A Cross-Corpus Study with Implications for Forensic Voice Comparison"
+  authors:
+    - family-names: Navaneethan
+      given-names: Dinesh
+  year: 2026

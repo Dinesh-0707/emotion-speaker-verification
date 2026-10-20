@@ -1,0 +1,15 @@
+emotion,intensity,EER_%,minDCF_0.01,n_target,n_nontarget
+calm,normal,1.77,0.228,384,8832
+calm,strong,2.29,0.249,384,8832
+happy,normal,3.5,0.408,384,8832
+happy,strong,10.11,0.737,384,8832
+sad,normal,2.02,0.258,384,8832
+sad,strong,9.57,0.72,384,8832
+angry,normal,2.84,0.456,384,8832
+angry,strong,16.17,0.696,384,8832
+fearful,normal,4.13,0.433,384,8832
+fearful,strong,15.46,0.885,384,8832
+disgust,normal,5.93,0.541,384,8832
+disgust,strong,9.38,0.638,384,8832
+surprised,normal,3.39,0.409,384,8832
+surprised,strong,4.98,0.621,384,8832

@@ -1,0 +1,7 @@
+dataset,model,classes,chance_%,linear_bal_acc_%,MLP_bal_acc_%
+ravdess,ecapa,8,12.5,48.5,47.9
+ravdess,xvector,8,12.5,61.6,56.1
+ravdess,wavlm,8,12.5,40.2,37.9
+cremad,ecapa,6,16.7,55.6,54.6
+cremad,xvector,6,16.7,62.3,61.5
+cremad,wavlm,6,16.7,46.8,45.9

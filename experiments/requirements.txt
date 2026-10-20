@@ -1,0 +1,12 @@
+torch==2.8.0
+torchaudio==2.8.0
+speechbrain>=1.0
+transformers==4.57.6
+scikit-learn
+scipy
+soundfile
+numpy
+pandas
+matplotlib
+librosa
+statsmodels

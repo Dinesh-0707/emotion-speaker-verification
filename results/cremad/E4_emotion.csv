@@ -1,0 +1,3 @@
+model,classes,n_files,accuracy_%,macro_F1,chance_%
+w2v2_iemocap_superb,4,4900,45.3,0.382,25.0
+w2v2_ravdess_ft,6,7442,49.4,0.471,16.7

@@ -1,0 +1,13 @@
+dataset,model,trials,mean_score_same,mean_score_mismatch,shift,pooled_sd
+ravdess,ecapa,target,0.6285,0.4651,-0.1634,0.1585
+ravdess,ecapa,non-target,0.1439,0.1138,-0.0301,0.0988
+ravdess,xvector,target,0.9667,0.9488,-0.018,0.0245
+ravdess,xvector,non-target,0.9124,0.9055,-0.0069,0.032
+ravdess,wavlm,target,0.9146,0.8776,-0.037,0.0612
+ravdess,wavlm,non-target,0.6406,0.6283,-0.0123,0.1834
+cremad,ecapa,target,0.3872,0.3177,-0.0695,0.1295
+cremad,ecapa,non-target,0.0975,0.0789,-0.0187,0.0894
+cremad,xvector,target,0.9481,0.9391,-0.009,0.0175
+cremad,xvector,non-target,0.9168,0.9112,-0.0056,0.0243
+cremad,wavlm,target,0.8502,0.8272,-0.023,0.0807
+cremad,wavlm,non-target,0.6272,0.6162,-0.011,0.1697

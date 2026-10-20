@@ -1,0 +1,6 @@
+,EER_%,minDCF_0.01,n_target,n_nontarget
+same emotion,9.43,0.784,47161.0,167133.0
+neutral vs neutral,4.52,0.578,5951.0,21337.0
+neutral vs emotional,11.19,0.803,75925.0,249770.0
+emotional vs different emotional,14.27,0.878,177550.0,583097.0
+any mismatch,13.37,0.857,253475.0,832867.0

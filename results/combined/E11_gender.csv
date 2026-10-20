@@ -1,0 +1,13 @@
+dataset,model,gender,EER_same,EER_mismatch
+ravdess,ecapa,female,7.06,12.47
+ravdess,ecapa,male,5.83,11.49
+ravdess,xvector,female,17.8,27.04
+ravdess,xvector,male,17.54,27.42
+ravdess,wavlm,female,17.4,23.84
+ravdess,wavlm,male,17.28,24.58
+cremad,ecapa,female,12.89,17.37
+cremad,ecapa,male,11.57,15.35
+cremad,xvector,female,27.11,32.67
+cremad,xvector,male,24.45,30.57
+cremad,wavlm,female,28.83,31.96
+cremad,wavlm,male,26.18,29.3

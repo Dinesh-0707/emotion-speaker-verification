@@ -1,0 +1,109 @@
+setting,model,transform,EER_all,EER_same_emotion,EER_mismatch,gap
+CV within ravdess,ecapa,none (raw cosine),7.54,4.06,7.64,3.58
+CV within ravdess,ecapa,centering,7.25,4.04,7.32,3.28
+CV within ravdess,ecapa,WCCN (speaker labels only),6.05,3.53,6.15,2.62
+CV within ravdess,ecapa,emotion-NAP k=1,6.05,3.48,6.13,2.65
+CV within ravdess,ecapa,emotion-NAP k=2,5.62,3.4,5.64,2.24
+CV within ravdess,ecapa,emotion-NAP k=4,5.43,3.23,5.53,2.3
+CV within ravdess,ecapa,emotion-NAP k=8,5.39,3.03,5.47,2.44
+CV within ravdess,ecapa,emotion-NAP k=16,5.62,3.15,5.78,2.63
+CV within ravdess,ecapa,emotion-NAP k=32,6.24,3.54,6.43,2.89
+CV within cremad,ecapa,none (raw cosine),12.85,9.29,13.26,3.97
+CV within cremad,ecapa,centering,12.66,9.11,13.05,3.94
+CV within cremad,ecapa,WCCN (speaker labels only),11.76,8.6,12.18,3.58
+CV within cremad,ecapa,emotion-NAP k=1,12.15,8.95,12.56,3.61
+CV within cremad,ecapa,emotion-NAP k=2,11.91,8.82,12.34,3.52
+CV within cremad,ecapa,emotion-NAP k=4,11.89,8.83,12.28,3.45
+CV within cremad,ecapa,emotion-NAP k=8,12.04,8.97,12.49,3.52
+CV within cremad,ecapa,emotion-NAP k=16,12.63,9.55,13.09,3.54
+CV within cremad,ecapa,emotion-NAP k=32,14.11,10.76,14.62,3.86
+train ravdess -> test cremad,ecapa,none (raw cosine),12.98,9.43,13.37,3.94
+train ravdess -> test cremad,ecapa,centering,13.59,9.72,14.06,4.34
+train ravdess -> test cremad,ecapa,WCCN (speaker labels only),15.11,11.38,15.62,4.24
+train ravdess -> test cremad,ecapa,emotion-NAP k=1,13.5,9.83,13.96,4.13
+train ravdess -> test cremad,ecapa,emotion-NAP k=2,13.39,9.86,13.85,3.99
+train ravdess -> test cremad,ecapa,emotion-NAP k=4,13.32,9.81,13.77,3.96
+train ravdess -> test cremad,ecapa,emotion-NAP k=8,13.53,10.14,14.0,3.86
+train ravdess -> test cremad,ecapa,emotion-NAP k=16,14.18,10.8,14.65,3.85
+train ravdess -> test cremad,ecapa,emotion-NAP k=32,15.2,11.72,15.7,3.98
+train cremad -> test ravdess,ecapa,none (raw cosine),8.71,4.93,8.78,3.85
+train cremad -> test ravdess,ecapa,centering,8.87,4.76,8.92,4.16
+train cremad -> test ravdess,ecapa,WCCN (speaker labels only),9.35,5.28,9.47,4.19
+train cremad -> test ravdess,ecapa,emotion-NAP k=1,8.4,4.64,8.43,3.79
+train cremad -> test ravdess,ecapa,emotion-NAP k=2,8.33,4.65,8.45,3.8
+train cremad -> test ravdess,ecapa,emotion-NAP k=4,8.35,4.57,8.44,3.87
+train cremad -> test ravdess,ecapa,emotion-NAP k=8,8.56,4.75,8.69,3.94
+train cremad -> test ravdess,ecapa,emotion-NAP k=16,8.86,4.76,9.06,4.3
+train cremad -> test ravdess,ecapa,emotion-NAP k=32,9.53,5.23,9.74,4.51
+CV within ravdess,xvector,none (raw cosine),18.56,12.68,18.99,6.31
+CV within ravdess,xvector,centering,18.08,12.98,18.4,5.42
+CV within ravdess,xvector,WCCN (speaker labels only),9.18,5.65,9.33,3.68
+CV within ravdess,xvector,emotion-NAP k=1,16.26,11.65,16.59,4.94
+CV within ravdess,xvector,emotion-NAP k=2,13.07,8.72,13.36,4.64
+CV within ravdess,xvector,emotion-NAP k=4,12.42,7.91,12.72,4.81
+CV within ravdess,xvector,emotion-NAP k=8,11.07,7.21,11.27,4.06
+CV within ravdess,xvector,emotion-NAP k=16,10.79,6.85,11.09,4.24
+CV within ravdess,xvector,emotion-NAP k=32,12.07,7.22,12.47,5.25
+CV within cremad,xvector,none (raw cosine),24.44,19.73,24.93,5.2
+CV within cremad,xvector,centering,21.82,18.07,22.09,4.02
+CV within cremad,xvector,WCCN (speaker labels only),15.45,12.75,15.8,3.05
+CV within cremad,xvector,emotion-NAP k=1,19.67,16.98,19.99,3.01
+CV within cremad,xvector,emotion-NAP k=2,18.68,16.17,19.02,2.85
+CV within cremad,xvector,emotion-NAP k=4,18.72,16.34,19.06,2.72
+CV within cremad,xvector,emotion-NAP k=8,19.81,17.22,20.2,2.98
+CV within cremad,xvector,emotion-NAP k=16,23.24,20.67,23.67,3.0
+CV within cremad,xvector,emotion-NAP k=32,26.57,24.21,26.97,2.76
+train ravdess -> test cremad,xvector,none (raw cosine),24.66,19.94,25.19,5.25
+train ravdess -> test cremad,xvector,centering,24.35,19.88,24.78,4.9
+train ravdess -> test cremad,xvector,WCCN (speaker labels only),28.94,26.27,29.26,2.99
+train ravdess -> test cremad,xvector,emotion-NAP k=1,23.73,20.1,24.1,4.0
+train ravdess -> test cremad,xvector,emotion-NAP k=2,22.27,18.46,22.6,4.14
+train ravdess -> test cremad,xvector,emotion-NAP k=4,21.58,18.44,21.93,3.49
+train ravdess -> test cremad,xvector,emotion-NAP k=8,24.28,21.28,24.64,3.36
+train ravdess -> test cremad,xvector,emotion-NAP k=16,25.83,22.94,26.23,3.29
+train ravdess -> test cremad,xvector,emotion-NAP k=32,28.63,25.77,29.04,3.27
+train cremad -> test ravdess,xvector,none (raw cosine),20.21,13.76,20.67,6.91
+train cremad -> test ravdess,xvector,centering,23.48,16.71,23.99,7.28
+train cremad -> test ravdess,xvector,WCCN (speaker labels only),38.0,34.1,38.5,4.4
+train cremad -> test ravdess,xvector,emotion-NAP k=1,23.15,16.58,23.69,7.11
+train cremad -> test ravdess,xvector,emotion-NAP k=2,22.56,15.99,23.09,7.1
+train cremad -> test ravdess,xvector,emotion-NAP k=4,23.02,16.52,23.56,7.04
+train cremad -> test ravdess,xvector,emotion-NAP k=8,26.7,19.93,27.21,7.28
+train cremad -> test ravdess,xvector,emotion-NAP k=16,30.65,24.38,31.19,6.81
+train cremad -> test ravdess,xvector,emotion-NAP k=32,33.19,27.69,33.79,6.1
+CV within ravdess,wavlm,none (raw cosine),14.69,10.85,14.94,4.09
+CV within ravdess,wavlm,centering,16.17,12.91,16.43,3.52
+CV within ravdess,wavlm,WCCN (speaker labels only),13.88,10.17,14.2,4.03
+CV within ravdess,wavlm,emotion-NAP k=1,15.65,12.56,15.92,3.36
+CV within ravdess,wavlm,emotion-NAP k=2,15.46,12.39,15.72,3.33
+CV within ravdess,wavlm,emotion-NAP k=4,15.8,12.84,16.12,3.28
+CV within ravdess,wavlm,emotion-NAP k=8,17.21,13.55,17.54,3.99
+CV within ravdess,wavlm,emotion-NAP k=16,15.88,10.64,16.31,5.67
+CV within ravdess,wavlm,emotion-NAP k=32,17.31,12.59,17.78,5.19
+CV within cremad,wavlm,none (raw cosine),21.14,19.07,21.42,2.35
+CV within cremad,wavlm,centering,22.24,20.47,22.48,2.01
+CV within cremad,wavlm,WCCN (speaker labels only),20.74,18.37,21.1,2.73
+CV within cremad,wavlm,emotion-NAP k=1,21.51,19.64,21.77,2.13
+CV within cremad,wavlm,emotion-NAP k=2,22.46,20.74,22.73,1.99
+CV within cremad,wavlm,emotion-NAP k=4,23.39,21.95,23.64,1.69
+CV within cremad,wavlm,emotion-NAP k=8,27.84,24.93,28.33,3.4
+CV within cremad,wavlm,emotion-NAP k=16,29.81,26.09,30.46,4.37
+CV within cremad,wavlm,emotion-NAP k=32,32.25,28.79,32.88,4.09
+train ravdess -> test cremad,wavlm,none (raw cosine),21.4,19.3,21.7,2.4
+train ravdess -> test cremad,wavlm,centering,22.72,21.0,22.98,1.98
+train ravdess -> test cremad,wavlm,WCCN (speaker labels only),28.2,25.94,28.53,2.59
+train ravdess -> test cremad,wavlm,emotion-NAP k=1,22.77,20.91,23.03,2.12
+train ravdess -> test cremad,wavlm,emotion-NAP k=2,22.47,20.76,22.72,1.96
+train ravdess -> test cremad,wavlm,emotion-NAP k=4,24.23,22.68,24.45,1.77
+train ravdess -> test cremad,wavlm,emotion-NAP k=8,25.47,23.72,25.74,2.02
+train ravdess -> test cremad,wavlm,emotion-NAP k=16,28.33,26.07,28.7,2.63
+train ravdess -> test cremad,wavlm,emotion-NAP k=32,29.64,27.39,30.0,2.61
+train cremad -> test ravdess,wavlm,none (raw cosine),16.36,12.03,16.64,4.61
+train cremad -> test ravdess,wavlm,centering,16.78,13.24,17.05,3.81
+train cremad -> test ravdess,wavlm,WCCN (speaker labels only),15.94,11.31,16.2,4.89
+train cremad -> test ravdess,wavlm,emotion-NAP k=1,16.75,12.91,16.98,4.07
+train cremad -> test ravdess,wavlm,emotion-NAP k=2,17.54,13.84,17.81,3.97
+train cremad -> test ravdess,wavlm,emotion-NAP k=4,18.96,15.49,19.24,3.75
+train cremad -> test ravdess,wavlm,emotion-NAP k=8,19.85,14.38,20.29,5.91
+train cremad -> test ravdess,wavlm,emotion-NAP k=16,20.7,14.63,21.21,6.58
+train cremad -> test ravdess,wavlm,emotion-NAP k=32,19.93,13.56,20.44,6.88

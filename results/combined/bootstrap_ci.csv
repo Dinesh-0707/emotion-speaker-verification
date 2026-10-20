@@ -1,0 +1,25 @@
+dataset,model,effect,delta_EER,CI95_low,CI95_high
+ravdess,ecapa,mismatch - same emotion,3.85,2.9,5.21
+ravdess,ecapa,neutral vs strong - neutral vs normal,7.51,4.33,10.67
+ravdess,ecapa,"NAP k=8 benefit, mismatched pairs (centering - NAP)",1.85,0.96,2.86
+ravdess,ecapa,"NAP k=8 benefit, all pairs (centering - NAP)",1.85,1.07,2.95
+ravdess,xvector,mismatch - same emotion,6.9,5.43,9.2
+ravdess,xvector,neutral vs strong - neutral vs normal,12.16,9.39,16.87
+ravdess,xvector,"NAP k=8 benefit, mismatched pairs (centering - NAP)",7.13,3.36,10.2
+ravdess,xvector,"NAP k=8 benefit, all pairs (centering - NAP)",7.01,3.21,10.06
+ravdess,wavlm,mismatch - same emotion,4.61,3.35,6.05
+ravdess,wavlm,neutral vs strong - neutral vs normal,7.09,5.06,9.66
+ravdess,wavlm,"NAP k=8 benefit, mismatched pairs (centering - NAP)",-1.11,-6.43,2.58
+ravdess,wavlm,"NAP k=8 benefit, all pairs (centering - NAP)",-1.04,-6.27,2.54
+cremad,ecapa,mismatch - same emotion,3.93,3.15,4.73
+cremad,ecapa,neutral vs high - neutral vs low,8.52,5.57,10.93
+cremad,ecapa,"NAP k=8 benefit, mismatched pairs (centering - NAP)",0.56,0.16,1.03
+cremad,ecapa,"NAP k=8 benefit, all pairs (centering - NAP)",0.61,0.23,1.05
+cremad,xvector,mismatch - same emotion,5.25,4.31,6.18
+cremad,xvector,neutral vs high - neutral vs low,7.15,4.77,9.8
+cremad,xvector,"NAP k=8 benefit, mismatched pairs (centering - NAP)",1.89,0.66,3.18
+cremad,xvector,"NAP k=8 benefit, all pairs (centering - NAP)",2.01,0.89,3.24
+cremad,wavlm,mismatch - same emotion,2.39,2.01,2.92
+cremad,wavlm,neutral vs high - neutral vs low,3.89,0.61,6.25
+cremad,wavlm,"NAP k=8 benefit, mismatched pairs (centering - NAP)",-5.86,-8.32,-3.72
+cremad,wavlm,"NAP k=8 benefit, all pairs (centering - NAP)",-5.6,-7.96,-3.51

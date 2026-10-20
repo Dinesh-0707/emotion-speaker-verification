@@ -1,0 +1,7 @@
+dataset,model,n_target,mismatch_coef_alone,mismatch_coef_with_acoustics,share_explained_%,R2_mismatch_only,R2_acoustics_only,R2_full
+ravdess,ecapa,42480,-0.1653,-0.1065,35.5,0.114,0.416,0.46
+ravdess,xvector,42480,-0.0183,-0.0082,55.1,0.061,0.482,0.493
+ravdess,wavlm,42480,-0.0375,-0.0197,47.4,0.039,0.228,0.238
+cremad,ecapa,300556,-0.0766,-0.0582,24.0,0.09,0.175,0.2
+cremad,xvector,300556,-0.0102,-0.0063,38.2,0.109,0.369,0.386
+cremad,wavlm,300556,-0.0241,-0.0129,46.3,0.014,0.104,0.107

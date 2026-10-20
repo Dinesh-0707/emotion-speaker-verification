@@ -1,0 +1,25 @@
+setting,model,backend,EER_all,EER_same,EER_mismatch,gap
+CV within ravdess,ecapa,raw cosine,7.54,4.06,7.64,3.58
+CV within ravdess,ecapa,AS-norm,7.54,4.04,7.61,3.57
+cremad cohort -> test ravdess,ecapa,raw cosine,8.71,4.93,8.78,3.85
+cremad cohort -> test ravdess,ecapa,AS-norm,8.89,4.87,8.97,4.1
+CV within cremad,ecapa,raw cosine,12.85,9.29,13.26,3.97
+CV within cremad,ecapa,AS-norm,12.59,8.96,12.98,4.02
+ravdess cohort -> test cremad,ecapa,raw cosine,12.98,9.43,13.37,3.94
+ravdess cohort -> test cremad,ecapa,AS-norm,13.37,9.62,13.76,4.14
+CV within ravdess,xvector,raw cosine,18.56,12.68,18.99,6.31
+CV within ravdess,xvector,AS-norm,17.48,11.59,17.83,6.24
+cremad cohort -> test ravdess,xvector,raw cosine,20.21,13.76,20.67,6.91
+cremad cohort -> test ravdess,xvector,AS-norm,24.38,19.04,24.79,5.75
+CV within cremad,xvector,raw cosine,24.44,19.73,24.93,5.2
+CV within cremad,xvector,AS-norm,21.27,16.13,21.69,5.56
+ravdess cohort -> test cremad,xvector,raw cosine,24.66,19.94,25.19,5.25
+ravdess cohort -> test cremad,xvector,AS-norm,24.08,19.82,24.54,4.72
+CV within ravdess,wavlm,raw cosine,14.69,10.85,14.94,4.09
+CV within ravdess,wavlm,AS-norm,13.86,9.96,14.11,4.15
+cremad cohort -> test ravdess,wavlm,raw cosine,16.36,12.03,16.64,4.61
+cremad cohort -> test ravdess,wavlm,AS-norm,16.02,11.88,16.29,4.41
+CV within cremad,wavlm,raw cosine,21.14,19.07,21.42,2.35
+CV within cremad,wavlm,AS-norm,20.25,18.18,20.5,2.32
+ravdess cohort -> test cremad,wavlm,raw cosine,21.4,19.3,21.7,2.4
+ravdess cohort -> test cremad,wavlm,AS-norm,21.37,19.35,21.63,2.28
