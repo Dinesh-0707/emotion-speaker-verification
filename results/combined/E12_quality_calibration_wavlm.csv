@@ -1,5 +1,5 @@
 setting,Cllr_plain,EER_plain,EER_mismatch_plain,Cllr_acoustic,EER_acoustic,EER_mismatch_acoustic,dCllr,dCllr_CI95
-CV within ravdess,0.466,14.72,14.99,0.446,14.28,14.56,0.02,"[0.005, 0.035]"
-CV within cremad,0.624,21.15,21.42,0.614,20.89,21.2,0.01,"[0.003, 0.017]"
-train ravdess -> test cremad,0.726,21.4,21.7,0.81,21.4,21.67,-0.084,"[-0.106, -0.065]"
-train cremad -> test ravdess,0.556,16.36,16.64,0.58,16.69,16.96,-0.024,"[-0.033, -0.013]"
+CV within ravdess,0.466,14.72,14.99,0.446,14.28,14.56,0.02,"[0.007, 0.035]"
+CV within cremad,0.624,21.15,21.42,0.614,20.89,21.2,0.01,"[0.003, 0.016]"
+train ravdess -> test cremad,0.726,21.4,21.7,0.81,21.4,21.67,-0.084,"[-0.105, -0.064]"
+train cremad -> test ravdess,0.556,16.36,16.64,0.58,16.69,16.96,-0.024,"[-0.037, -0.013]"

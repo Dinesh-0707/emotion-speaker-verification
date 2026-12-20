@@ -12,10 +12,10 @@ $PY -u -W ignore acoustics.py cremad
 $PY -u -W ignore evaluate.py ravdess
 $PY -u -W ignore evaluate.py cremad
 $PY -u -W ignore nap.py
-$PY -u -W ignore bootstrap.py --n 200 --nap-k 8
+$PY -u -W ignore bootstrap.py --n 1000 --nap-k 8
 $PY -u -W ignore backends.py
 $PY -u -W ignore analysis.py
-for m in ecapa xvector wavlm; do $PY -u -W ignore quality_calibration.py --model $m; done
+for m in ecapa xvector wavlm; do $PY -u -W ignore quality_calibration.py --model $m --n 1000; done
 # Slowest step last: the RAVDESS-fine-tuned emotion model on CREMA-D (cross-corpus check)
 $PY -u -W ignore extract.py cremad "$CREMAD" --emotion-models w2v2_ravdess_ft
 $PY -u -W ignore evaluate.py cremad

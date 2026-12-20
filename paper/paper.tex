@@ -60,24 +60,22 @@
 {\bfseries Abstract}\par\vspace{0.4em}
 \noindent Automatic speaker recognition is increasingly used in forensic voice comparison,
 where the questioned and known recordings are rarely produced in the same emotional state.
-We quantify how emotional mismatch and intensity affect three speaker-embedding extractors
-(ECAPA-TDNN, x-vector and WavLM-SV) on two acted corpora, RAVDESS (24 speakers) and
-CREMA-D (91 speakers). In all six model--corpus combinations, emotional mismatch
-significantly increased the equal error rate (ECAPA-TDNN: 4.9\%$\rightarrow$8.8\% on
-RAVDESS, 9.4\%$\rightarrow$13.4\% on CREMA-D; speaker-level bootstrap 95\% CIs exclude
-zero). The degradation grew monotonically with intensity: against a neutral reference on
-CREMA-D, EER was 11.9\%, 13.4\% and 20.4\% for low, medium and high intensity. The loss
-comes mainly from lower same-speaker scores, that is, from false rejections. Differences in
-vocal energy and F0 level account for 24--55\% of the effect, and emotion remains linearly
-decodable from all three embeddings. AS-norm leaves the gap unchanged, and emotion
-attribute projection and WCCN help TDNN-based extractors within a corpus but do not
-transfer across corpora. In contrast, calibration with label-free acoustic quality
-measures outperforms calibration with oracle emotion labels. It significantly reduces the
-log-likelihood-ratio cost for every extractor and corpus (ECAPA-TDNN on RAVDESS:
-0.292$\rightarrow$0.247) when the calibration data match the test conditions. An
-off-the-shelf emotion classifier reached 92\% accuracy on its training corpus but 49\% on
-unseen speakers. We derive practical recommendations for forensic casework, banking,
-telecom fraud detection, crisis helplines and education, and release all code.
+We measure how emotional mismatch and intensity affect three speaker-embedding extractors
+(ECAPA-TDNN, x-vector and WavLM-SV) on two acted corpora, RAVDESS and CREMA-D (115
+speakers in total). Emotional mismatch significantly increased the equal error rate (EER)
+in all six model--corpus combinations; for ECAPA-TDNN on RAVDESS it rose from 4.9\% to
+8.8\%. The degradation grew with emotional intensity and arose mainly from false
+rejections: emotion lowers same-speaker scores far more than it raises different-speaker
+scores. In a regression analysis, differences in vocal energy and F0 level account for
+24--55\% of the mismatch effect, and emotion remains linearly decodable from all three
+embeddings. Score normalisation leaves the gap unchanged, and linear embedding
+compensation helps within a corpus but does not transfer across corpora. Using these
+acoustic differences as label-free quality measures in score calibration significantly
+reduced the log-likelihood-ratio cost for every extractor and corpus when the calibration
+data matched the test conditions, matching or exceeding calibration with ground-truth
+emotion labels. An off-the-shelf emotion classifier fell from 92\% accuracy on its
+training corpus to 49\% on unseen speakers. We discuss implications for forensic casework
+and voice-based services, and release all code.
 
 \vspace{0.8em}
 \noindent{\bfseries Keywords:} Speaker verification, forensic voice comparison, emotional speech, speaker embeddings, calibration, nuisance attribute projection
@@ -115,27 +113,25 @@ This paper grew out of the author's MSc project~\cite{navaneethan2026dissertatio
 which built a web-based forensic voice comparison tool combining ECAPA-TDNN speaker
 similarity with automatic emotion labelling. Its contributions are:
 \begin{enumerate}
-  \item A cross-corpus, cross-architecture measurement of the emotional-mismatch
-        effect, with speaker-level bootstrap confidence intervals (12 of 12 effects
-        significant).
-  \item Evidence of a monotonic dose--response between emotional intensity and
-        verification error.
-  \item A mechanism analysis showing that the degradation is driven by lower
-        same-speaker scores, and identifying vocal energy and F0 level as its main
-        acoustic carriers. A probing analysis also quantifies how much emotion each
-        embedding retains.
-  \item An evaluation of standard and emotion-aware back-ends (AS-norm, WCCN,
-        emotion-aware calibration, and emotion attribute projection
-        (EAP)~\cite{bao2007eap}), within and across corpora.
-  \item A label-free calibration with acoustic quality measures that beats oracle
-        emotion labels, with significant $C_\mathrm{llr}$ gains for all extractors
-        in matched conditions.
-  \item A reliability check of an emotion classifier of the kind used to tag
-        forensic audio, exposing a large in-corpus/out-of-corpus gap and a silent
-        model-loading pitfall.
-  \item Practical recommendations for five application domains (forensic casework,
-        banking, telecommunications, crisis helplines and education), derived from
-        the measured effects.
+  \item \textbf{Measurement.} A cross-corpus, cross-architecture measurement of the
+        emotional-mismatch effect and of its growth with emotional intensity, with
+        speaker-level bootstrap confidence intervals. All six mismatch effects and all
+        six intensity effects are significant.
+  \item \textbf{Mechanism.} Evidence that the degradation consists mainly of lower
+        same-speaker scores, that it is statistically associated with differences in
+        vocal energy and F0 level, and that emotion remains linearly decodable from
+        every embedding.
+  \item \textbf{Compensation and calibration.} An evaluation of AS-norm, WCCN, emotion
+        attribute projection (EAP)~\cite{bao2007eap} and emotion-aware calibration
+        within and across corpora, and of quality-measure
+        calibration~\cite{mandasari2013qmf} using prosodic and vocal-effort
+        differences. This label-free calibration gives significant $C_\mathrm{llr}$
+        gains for every extractor in matched conditions and matches or exceeds
+        calibration with ground-truth emotion labels.
+  \item \textbf{Emotion labels and applications.} An out-of-corpus reliability check
+        of the kind of emotion classifier used to tag forensic audio, which exposes
+        a large accuracy gap and a silent model-loading pitfall, and practical
+        recommendations for five application domains.
 \end{enumerate}
 
 Beyond forensics, voice comparison is used in banking authentication, telecom fraud
@@ -161,10 +157,24 @@ the speaker embedding. We complement these with a controlled, multi-model,
 cross-corpus measurement and a test of whether classic back-end compensation
 transfers between corpora.
 
-\textbf{Forensic evaluation.} Forensic voice comparison reports likelihood ratios
-(LRs), and systems are evaluated with the log-likelihood-ratio cost
+\textbf{Vocal effort and within-speaker variability.} Within-speaker variability,
+including stress, vocal effort and emotion, is a long-recognised challenge for speaker
+recognition~\cite{hansen2015tutorial}. Vocal effort is the closest studied analogue of
+emotional intensity. Hanil\c{c}i et al.~\cite{hanilci2013shouted} found that a mismatch
+between shouted and normal speech sharply reduces GMM speaker-identification accuracy,
+and Prieto et al.~\cite{prieto2020shouted} detected shouted speech and compensated for it
+in the x-vector domain. Our mechanism analysis links these two lines of work: much of
+the emotion effect we measure is associated with differences in energy and F0 level,
+which are vocal-effort cues.
+
+\textbf{Forensic evaluation and calibration.} Forensic voice comparison reports
+likelihood ratios (LRs), and systems are evaluated with the log-likelihood-ratio cost
 $C_\mathrm{llr}$~\cite{brummer2006cllr}. We therefore evaluate calibrated LRs in
-addition to EER.
+addition to EER. Calibration can take account of trial conditions through quality
+measure functions, which add measures of recording quality to the score-to-LR
+mapping; Mandasari et al.~\cite{mandasari2013qmf} used utterance duration in this way.
+We apply the same idea with a different kind of quality measure: between-recording
+differences in prosody and vocal effort, chosen because of our mechanism analysis.
 
 %=========================================================================================
 \section{Experimental Setup}
@@ -198,7 +208,8 @@ We report EER, minDCF ($P_\mathrm{target}=0.01$) and, for calibrated systems,
 $C_\mathrm{llr}$ and $C_\mathrm{llr}^\mathrm{min}$ (after PAV)~\cite{brummer2006cllr}.
 Because trials share speakers, we compute 95\% confidence intervals with a
 \emph{speaker-level} bootstrap: speakers are resampled with replacement and each trial
-is weighted by the product of its two speakers' draw counts (100--200 resamples).
+is weighted by the product of its two speakers' draw counts. We use 1,000 resamples and
+percentile intervals.
 
 \subsection{Calibration and compensation}
 \textbf{Calibration.} Logistic regression maps scores to log-LRs, trained with balanced
@@ -206,6 +217,12 @@ class weights in 4-fold speaker-disjoint cross-validation (folds balanced by gen
 only within-fold trials are used). The \emph{emotion-aware} variant adds a mismatch
 indicator, the number of strong-intensity recordings, and their interactions with
 the score, using either ground-truth labels (oracle) or a classifier's predictions.
+The \emph{quality-measure} variant~\cite{mandasari2013qmf} instead adds the absolute
+between-recording differences in the five acoustic descriptors of
+Section~\ref{sec:mech} and their interactions with the score; it needs no emotion
+labels. Because only within-fold trials are calibrated and pooled, the calibrated
+trial set is a subset of the full one, so its EER differs slightly from the raw-score
+EER of Table~\ref{tab:mismatch}.
 
 \textbf{EAP (emotion-NAP).} After centring and length normalisation, for every
 training speaker we take the mean embedding of each (emotion, intensity) condition
@@ -221,15 +238,16 @@ cohort of other speakers. It needs no labels at all. All three are evaluated wit
 cross-corpus by fitting on one corpus (or using it as the cohort) and testing on the
 other.
 
-\subsection{Mechanism and probing analyses}
+\subsection{Mechanism and probing analyses}\label{sec:mech}
 For every recording we extract five acoustic descriptors: median F0 and its robust
 spread in semitones (YIN), mean energy of active frames (dBFS), active-speech duration,
 and mean spectral centroid (a coarse vocal-effort cue). On same-speaker trials we regress
 the cosine score on an emotion-mismatch indicator and a same-sentence indicator, then
 add the absolute between-recording differences in the five descriptors (standardised),
 with standard errors clustered by speaker. The fraction by which the mismatch
-coefficient shrinks estimates how much of the emotion effect these acoustic changes
-carry. To measure how much emotion survives in each embedding, we train linear and MLP
+coefficient shrinks indicates how much of the emotion effect is statistically
+accounted for by these acoustic changes. This is an observational decomposition, not a
+causal estimate. To measure how much emotion survives in each embedding, we train linear and MLP
 (one hidden layer of 256 units) emotion classifiers on the length-normalised embeddings
 under speaker-disjoint 4-fold CV.
 
@@ -272,13 +290,13 @@ speaker-level bootstrap 95\% CI.}
 \toprule
 Corpus & Model & All & Same & Mism. & $\Delta$ [95\% CI] \\
 \midrule
-\multirow{3}{*}{RAVDESS} & ECAPA-TDNN & 8.71 & 4.93 & 8.78 & 3.85 \ci{2.90}{5.21}\\
- & x-vector & 20.21 & 13.76 & 20.67 & 6.90 \ci{5.43}{9.20}\\
- & WavLM-SV & 16.36 & 12.03 & 16.64 & 4.61 \ci{3.35}{6.05}\\
+\multirow{3}{*}{RAVDESS} & ECAPA-TDNN & 8.71 & 4.93 & 8.78 & 3.85 \ci{2.77}{5.31}\\
+ & x-vector & 20.21 & 13.76 & 20.67 & 6.90 \ci{5.27}{8.99}\\
+ & WavLM-SV & 16.36 & 12.03 & 16.64 & 4.61 \ci{3.41}{5.97}\\
 \midrule
-\multirow{3}{*}{CREMA-D} & ECAPA-TDNN & 12.98 & 9.43 & 13.37 & 3.93 \ci{3.15}{4.73}\\
- & x-vector & 24.66 & 19.94 & 25.19 & 5.25 \ci{4.31}{6.18}\\
- & WavLM-SV & 21.40 & 19.30 & 21.70 & 2.39 \ci{2.01}{2.92}\\
+\multirow{3}{*}{CREMA-D} & ECAPA-TDNN & 12.98 & 9.43 & 13.37 & 3.93 \ci{3.20}{4.77}\\
+ & x-vector & 24.66 & 19.94 & 25.19 & 5.25 \ci{4.37}{6.15}\\
+ & WavLM-SV & 21.40 & 19.30 & 21.70 & 2.39 \ci{1.83}{3.01}\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -297,7 +315,7 @@ Holding the reference neutral, error grows with the probe's intensity
 monotonically from 11.9\% (low) through 13.4\% (medium) to 20.4\% (high). On RAVDESS,
 strong intensity multiplies ECAPA-TDNN's EER by 2.8$\times$. The effect is largest for
 anger (2.8$\rightarrow$16.2\% on RAVDESS; 10.3$\rightarrow$23.3\% from low to high on
-CREMA-D) and fear (4.1$\rightarrow$15.5\%), and smallest for calm and surprised. All six
+CREMA-D) and fear (4.1$\rightarrow$15.5\% on RAVDESS), and smallest for calm and surprised. All six
 intensity effects are significant.
 
 \begin{table}[t]
@@ -311,13 +329,13 @@ strongest intensity, with the bootstrap CI of the difference.}
 \toprule
 Corpus & Model & Weakest & Strongest & $\Delta$ [95\% CI]\\
 \midrule
-\multirow{3}{*}{RAVDESS} & ECAPA-TDNN & 4.09 & 11.60 & 7.51 \ci{4.33}{10.67}\\
- & x-vector & 10.53 & 22.69 & 12.16 \ci{9.39}{16.87}\\
- & WavLM-SV & 10.43 & 17.52 & 7.09 \ci{5.06}{9.66}\\
+\multirow{3}{*}{RAVDESS} & ECAPA-TDNN & 4.09 & 11.60 & 7.51 \ci{4.54}{11.17}\\
+ & x-vector & 10.53 & 22.69 & 12.16 \ci{8.86}{16.60}\\
+ & WavLM-SV & 10.43 & 17.52 & 7.09 \ci{4.99}{9.40}\\
 \midrule
-\multirow{3}{*}{CREMA-D} & ECAPA-TDNN & 11.87 & 20.39 & 8.52 \ci{5.57}{10.93}\\
- & x-vector & 23.75 & 30.90 & 7.15 \ci{4.77}{9.80}\\
- & WavLM-SV & 21.42 & 25.32 & 3.89 \ci{0.61}{6.25}\\
+\multirow{3}{*}{CREMA-D} & ECAPA-TDNN & 11.87 & 20.39 & 8.52 \ci{5.72}{11.55}\\
+ & x-vector & 23.75 & 30.90 & 7.15 \ci{4.77}{9.61}\\
+ & WavLM-SV & 21.42 & 25.32 & 3.89 \ci{1.35}{6.45}\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -339,11 +357,11 @@ and WavLM-SV (0.60/0.29 vs 0.07/0.06 SD). Emotion therefore makes a speaker look
 like themselves rather than making different speakers look alike. In operational terms,
 the dominant risk is false rejection.
 
-\textbf{Acoustic carriers.} Table~\ref{tab:mech} and Fig.~\ref{fig:mech} show the
+\textbf{Acoustic correlates.} Table~\ref{tab:mech} and Fig.~\ref{fig:mech} show the
 regression of same-speaker scores on emotional mismatch and acoustic differences.
 Adding the five acoustic differences shrinks the mismatch coefficient by 24--55\%,
-so roughly a quarter to a half of the emotion effect travels through these simple
-prosodic and effort cues. Differences in energy and F0 level are the largest and most
+so roughly a quarter to a half of the emotion effect is statistically accounted for
+by these simple prosodic and effort cues. Differences in energy and F0 level are the largest and most
 consistent predictors for every model and corpus. Duration contributes little. The
 acoustic differences on their own explain more score variance than the emotion labels
 do (e.g., $R^2$ 0.42 vs 0.11 for ECAPA-TDNN on RAVDESS). We exploit this below.
@@ -412,12 +430,14 @@ Calibrated ECAPA-TDNN scores reach $C_\mathrm{llr}$ 0.292 (RAVDESS) and 0.444
 (CREMA-D) (Table~\ref{tab:cal}). Adding emotion information gives only small gains:
 with oracle labels $C_\mathrm{llr}$ falls by 0.017 and 0.012, and with predicted labels by
 at most 0.011 and 0.002. Following the mechanism analysis, we instead add the
-label-free acoustic differences as quality measures. This beats \emph{oracle} emotion
-labels on both corpora: $C_\mathrm{llr}$ falls to 0.247 on RAVDESS and EER to 6.36\%. Across
+label-free acoustic differences as quality measures. On RAVDESS this clearly beats
+\emph{oracle} emotion labels ($C_\mathrm{llr}$ 0.247 vs 0.275; EER 6.36 vs 7.25\%). On
+CREMA-D it equals them in $C_\mathrm{llr}$ (0.432) and is slightly better in EER (12.50
+vs 12.59\%), without using any labels. Across
 all three extractors and both corpora, the $C_\mathrm{llr}$ improvement over score-only
 calibration is significant in every case. The 95\% speaker-bootstrap CIs are
-[0.011, 0.079] and [0.005, 0.018] for ECAPA-TDNN, [0.021, 0.096] and [0.027, 0.053]
-for x-vector, and [0.005, 0.035] and [0.003, 0.017] for WavLM-SV, on RAVDESS and
+[0.017, 0.082] and [0.005, 0.018] for ECAPA-TDNN, [0.007, 0.100] and [0.026, 0.053]
+for x-vector, and [0.007, 0.035] and [0.003, 0.016] for WavLM-SV, on RAVDESS and
 CREMA-D respectively.
 
 The gain is condition-specific. When the calibration model is trained on one corpus
@@ -457,16 +477,16 @@ gives modest in-corpus gains (e.g., x-vector on CREMA-D: 24.93$\rightarrow$21.69
 it leaves the same-vs-mismatch gap essentially unchanged in every setting (ECAPA-TDNN,
 RAVDESS CV: 3.58 vs 3.57 points). It is the strongest back-end for WavLM-SV. Within a
 corpus, EAP with the pre-specified $k=8$ significantly improves both TDNN extractors
-over centring alone (ECAPA-TDNN: $-$1.85 points \ci{0.96}{2.86} on RAVDESS, $-$0.56
-\ci{0.16}{1.03} on CREMA-D; x-vector: $-$7.13 \ci{3.36}{10.20} and $-$1.89
-\ci{0.66}{3.18}). WCCN, which needs only speaker labels, is as good or better within
-a corpus, except for ECAPA-TDNN on RAVDESS. Neither method closes the
+over centring alone (ECAPA-TDNN: $-$1.85 points \ci{0.95}{2.83} on RAVDESS, $-$0.56
+\ci{0.12}{1.01} on CREMA-D; x-vector: $-$7.13 \ci{3.18}{10.57} and $-$1.89
+\ci{0.65}{3.10}). WCCN, which needs only speaker labels, is as good or better within
+a corpus, except for ECAPA-TDNN on RAVDESS. However, neither method closes the
 same-vs-mismatch gap, and \emph{neither transfers}: trained on one corpus and
 applied to the other, WCCN is worse than raw cosine in five of six cases (up to
 38.5\% EER), while EAP degrades less but beats raw cosine only for ECAPA-TDNN on
 CREMA-D$\rightarrow$RAVDESS and for x-vector on RAVDESS$\rightarrow$CREMA-D. For
 WavLM-SV, EAP is harmful in every setting (CREMA-D: $+$5.86 points
-\ci{3.72}{8.32} relative to centring).
+\ci{3.66}{7.69} relative to centring).
 
 \begin{table}[t]
 \centering
@@ -509,7 +529,7 @@ function of the number $k$ of removed directions. Dotted: WCCN.}
 \label{fig:nap}
 \end{figure*}
 
-\subsection{Reliability of automatic emotion labels}
+\subsection{Reliability of automatic emotion labels}\label{sec:emo}
 The RAVDESS-fine-tuned classifier scores 92.3\% (8 classes) on RAVDESS, its own
 training corpus, but 49.4\% (6 classes) on CREMA-D; the IEMOCAP-trained model reaches
 43.0\% and 45.3\% on the four shared classes (Table~\ref{tab:emo}). We also found that
@@ -539,58 +559,39 @@ wav2vec2, IEMOCAP (SUPERB) & 43.0 & 25.0 & 45.3 & 25.0\\
 
 Speaker comparison and emotion analysis are deployed well beyond the
 courtroom~\cite{jain2024forensic,amor2024explainable,hamsa2024identification}. Building
-on the application analysis in~\cite{navaneethan2026dissertation}, we relate our findings
-to five settings in which the two recordings being compared are likely to differ in
-emotional state. Table~\ref{tab:domains} summarises them.
+on the application analysis in~\cite{navaneethan2026dissertation}, Table~\ref{tab:domains}
+relates our findings to five settings in which the two recordings being compared are
+likely to differ in emotional state. We highlight the main points below.
 
-\textbf{Forensic casework and investigations.} Emotional mismatch is a condition
-mismatch in the sense of~\cite{morrison2021consensus}: a threatening or panicked
-questioned call is typically compared with a calm interview. Validation sets should
-therefore be stratified by the emotional state of the questioned recording, with
-high-arousal, high-intensity speech treated as a distinct and markedly harder
-condition. A system validated on neutral speech will overstate its reliability on such
-material. Where speaker-labelled reference data from comparable conditions exist,
-calibrating with acoustic quality measures (Table~\ref{tab:cal}) is a transparent,
-label-free way to account for vocal-effort and pitch differences between the
-recordings. Triage tools that rank archived recordings by similarity to a questioned
-recording, like the web tool in~\cite{navaneethan2026dissertation}, will push genuine
-matches spoken in a different emotion down the ranking, so their output should be
-treated as investigative leads rather than evidence.
+\textbf{Forensic casework.} Emotional mismatch is a condition mismatch in the sense
+of~\cite{morrison2021consensus}: a threatening or panicked questioned call is typically
+compared with a calm interview. Validation should therefore be stratified by the
+emotional state of the questioned recording, with high-intensity speech treated as a
+distinct, harder condition; a system validated on neutral speech will overstate its
+reliability. Where speaker-labelled data from comparable conditions exist, quality-measure
+calibration (Table~\ref{tab:cal}) is a transparent, label-free way to account for
+vocal-effort and pitch differences. Similarity rankings used for triage will push
+genuine matches spoken in a different emotion down the list, so they should be treated
+as investigative leads, not evidence.
 
-\textbf{Banking and voice-biometric authentication.} Customers are usually enrolled
-in a calm state but may call back angry about a disputed payment, anxious about
-suspected fraud, or under coercion~\cite{markowitz2000voice,jain2024forensic}. With a neutral reference,
-ECAPA-TDNN's EER on strongly angry speech is 16.2\% instead of 2.8\% at normal
-intensity (RAVDESS). At a fixed operating threshold this shows up as false rejections
-of genuine, distressed customers, and lowering the threshold to compensate admits more
-impostors. Practical mitigations are multi-condition enrolment, step-up authentication
-instead of outright rejection when the voice match is weak, and not interpreting a
-failed voice match from an agitated caller as evidence of impersonation. Proposals to
-detect coercion from emotional cues should be weighed against the 49\% out-of-corpus
-accuracy we measured for a typical emotion classifier.
+\textbf{Voice-based services.} In banking, customers are usually enrolled calmly but may
+call back angry or anxious~\cite{markowitz2000voice}; with a neutral reference,
+ECAPA-TDNN's EER on strongly angry speech is 16.2\% instead of 2.8\% (RAVDESS), which at a
+fixed threshold means false rejections of genuine, distressed customers. Multi-condition
+enrolment and step-up authentication instead of outright rejection are natural
+mitigations. In telecom fraud detection, comparisons between two different non-neutral
+emotions were the hardest condition on CREMA-D (14.3\% EER), so thresholds tuned on
+neutral speech may split one caller into several identities; spoofing countermeasures,
+which we did not evaluate, are also needed~\cite{can2025deepfake}. On crisis helplines,
+the callers in greatest distress are exactly those whose voices are hardest to match,
+and automatic distress labels may be unreliable outside their training corpus
+(Section~\ref{sec:emo}), so both outputs should support, never replace, the call
+handler's judgement.
 
-\textbf{Telecommunications and fraud detection.} Linking repeat fraudulent calls
-relies on matching voices across calls in which the caller performs different
-emotions, such as urgency, feigned distress or friendliness~\cite{amor2024explainable}.
-Comparisons between two \emph{different} non-neutral emotions were the hardest
-condition in CREMA-D (14.3\% EER), so similarity thresholds tuned on neutral speech will
-fragment one caller into several apparent identities. Such systems should report
-graded similarity rather than hard decisions, and they also need spoofing
-countermeasures~\cite{can2025deepfake}, which we did not evaluate.
-
-\textbf{Crisis helplines and healthcare.} Recognising repeat callers or linking calls
-to one case can help continuity of care, and emotional cues are used for
-prioritisation~\cite{hamsa2024identification}. Our results imply that the callers in
-greatest distress are exactly those whose voices are hardest to match, and that
-automatic distress labels can be unreliable outside the training corpus. In these
-settings both outputs should support, never replace, the call handler's judgement.
-
-\textbf{Research and education.} Platforms that let students upload, filter and
-compare emotional recordings~\cite{navaneethan2026dissertation} are useful for
-teaching validation practice. Our results give concrete teaching material:
-the same system can look reliable or unreliable depending on how trials are stratified
-by emotion, and an emotion model can look excellent when tested on its own training
-corpus. Releasing condition-stratified trial lists, as we do, supports this use.
+\textbf{Research and education.} The same system can look reliable or unreliable
+depending on how trials are stratified by emotion, and an emotion model can look
+excellent when tested on its own training corpus. Releasing condition-stratified trial
+lists, as we do, makes such effects easy to demonstrate and to test.
 
 \begin{table*}[t]
 \centering
@@ -628,10 +629,12 @@ Cross-corpus testing; stratified trial lists; teach validation\\
 compensation learned from one acted corpus captured that corpus's conditions rather
 than transferable emotion structure. Compensation data should therefore come from the
 relevant population and conditions, which in casework is rarely available with
-emotion labels. The probing results help explain which extractors benefit.
-EAP helps most for x-vector, which retains the most linearly decodable emotion, and
-hurts WavLM-SV, which retains the least. With little emotion-specific structure to
-remove, the projection mostly removes speaker information.
+emotion labels. The probing results suggest one possible explanation for which
+extractors benefit: EAP helps most for x-vector, which retains the most linearly
+decodable emotion, and hurts WavLM-SV, which retains the least. If little
+emotion-specific structure remains, the projection may mostly remove speaker
+information. With only three extractors, however, this pattern should be confirmed on
+more models before it is treated as a general rule.
 
 \textbf{Emotion labels need validation too.} Tools that attach emotion labels to
 forensic audio should be validated out of corpus. In-corpus accuracy grossly
@@ -656,15 +659,20 @@ levels exist for one sentence only.
 \section{Conclusion}
 Across two corpora and three extractors, emotional mismatch consistently and
 significantly degrades neural speaker verification, and the damage scales with
-emotional intensity. The effect works mainly by lowering same-speaker scores and is
-carried largely by vocal-effort and pitch differences. Emotion labels add little to
-calibration, but label-free acoustic quality measures add significantly when they are
+emotional intensity. The effect consists mainly of lower same-speaker scores and is
+strongly associated with vocal-effort and pitch differences. Emotion labels add little
+to calibration, whereas label-free acoustic quality measures help significantly when
 calibrated on matched data. Linear embedding compensation does not transfer across
-corpora. Forensic validation of
-automatic speaker recognition should explicitly cover the emotional conditions of the
-case, and deployments in banking, telecommunications and crisis services should expect,
-and design for, weaker voice matches precisely when callers are most emotional. Future work should test natural emotional speech, emotion-robust training of
-extractors, and longitudinal effects.
+corpora. Forensic validation of automatic speaker recognition should explicitly cover
+the emotional conditions of the case, and deployments in banking, telecommunications
+and crisis services should expect, and design for, weaker voice matches precisely when
+callers are most emotional. Future work should test natural emotional speech,
+emotion-robust training of extractors, and longitudinal effects.
+
+\section*{Use of AI Tools}
+An AI assistant (Claude, Anthropic) was used to help write and debug analysis code and
+to edit the manuscript. The author designed the study, checked all code and results,
+and takes full responsibility for the content.
 
 \section*{Data and Code Availability}
 Both corpora are publicly available under their own licences. All code, trial-list
