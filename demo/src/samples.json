@@ -1,0 +1,83 @@
+[
+ {
+  "file": "ravdess_a11_neutral_s01.wav",
+  "actor": 11,
+  "gender": "male",
+  "emotion": "neutral",
+  "intensity": "normal",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-01-01-01-01-11.wav"
+ },
+ {
+  "file": "ravdess_a11_neutral_s02.wav",
+  "actor": 11,
+  "gender": "male",
+  "emotion": "neutral",
+  "intensity": "normal",
+  "sentence": "Dogs are sitting by the door",
+  "source": "03-01-01-01-02-01-11.wav"
+ },
+ {
+  "file": "ravdess_a11_angry_strong.wav",
+  "actor": 11,
+  "gender": "male",
+  "emotion": "angry",
+  "intensity": "strong",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-05-02-01-01-11.wav"
+ },
+ {
+  "file": "ravdess_a11_fearful_strong.wav",
+  "actor": 11,
+  "gender": "male",
+  "emotion": "fearful",
+  "intensity": "strong",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-06-02-01-01-11.wav"
+ },
+ {
+  "file": "ravdess_a20_neutral_s01.wav",
+  "actor": 20,
+  "gender": "female",
+  "emotion": "neutral",
+  "intensity": "normal",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-01-01-01-01-20.wav"
+ },
+ {
+  "file": "ravdess_a20_neutral_s02.wav",
+  "actor": 20,
+  "gender": "female",
+  "emotion": "neutral",
+  "intensity": "normal",
+  "sentence": "Dogs are sitting by the door",
+  "source": "03-01-01-01-02-01-20.wav"
+ },
+ {
+  "file": "ravdess_a20_angry_strong.wav",
+  "actor": 20,
+  "gender": "female",
+  "emotion": "angry",
+  "intensity": "strong",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-05-02-01-01-20.wav"
+ },
+ {
+  "file": "ravdess_a20_fearful_strong.wav",
+  "actor": 20,
+  "gender": "female",
+  "emotion": "fearful",
+  "intensity": "strong",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-06-02-01-01-20.wav"
+ },
+ {
+  "file": "ravdess_a13_neutral_s01.wav",
+  "actor": 13,
+  "gender": "male",
+  "emotion": "neutral",
+  "intensity": "normal",
+  "sentence": "Kids are talking by the door",
+  "source": "03-01-01-01-01-01-13.wav"
+ }
+]
