@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/LibriSpeech/
+data/dev-clean.tar.gz
+data/pretrained_ecapa/

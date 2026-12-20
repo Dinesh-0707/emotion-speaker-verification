@@ -1,0 +1,8 @@
+metric,value
+n_pairs,276
+n_same_speaker_pairs,36
+n_diff_speaker_pairs,240
+mean_similarity_same_speaker,0.7004
+mean_similarity_diff_speaker,0.0963
+best_threshold,0.4174
+accuracy_at_best_threshold,0.9819
