@@ -1,6 +1,6 @@
-![Emotion and Speaker Verification: How emotional mismatch and intensity degrade neural speaker verification](docs/assets/banner.svg)
+![Emotion & Speaker Verification: How emotional mismatch and intensity degrade neural speaker verification](docs/assets/banner.svg)
 
-# Emotion and Speaker Verification
+# Emotion & Speaker Verification
 
 **How emotional mismatch and intensity degrade neural speaker verification**
 
